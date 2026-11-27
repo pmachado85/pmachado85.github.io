@@ -168,6 +168,11 @@
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
+    {% comment %} Local override: book chapters and proceedings volumes show their book or journal {% endcomment %}
+    {% elsif entry.booktitle %}
+      {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
+    {% elsif entry.journal %}
+      {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}
