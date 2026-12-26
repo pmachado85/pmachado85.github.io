@@ -78,7 +78,7 @@ cv:
         date: 2014
       - title: Marie Curie PhD fellowship (UNILHC-ITN), IPhT-CEA Saclay and CERN
         awarder: European Commission
-        date: 2011
+        date: "2011 – 2012" # en dash: the theme cuts the date at a hyphen
 
     Leadership and service:
       - company: DUNE Program Committee
@@ -134,7 +134,7 @@ cv:
       - name: Methods
         keywords: "Statistical inference, global fits, Monte Carlo simulation, machine learning"
       - name: AI-assisted development
-        keywords: "Design and use of agentic AI workflows to build and maintain research software and analysis pipelines"
+        keywords: "Use of AI agents to write, translate and test research software"
 
     Languages:
       - name: Portuguese

@@ -5,17 +5,18 @@
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- comment -%} Local override: left column holds the status badge and the links.
-        Preprint: solid "new" badge. Published: outlined journal badge linking to the DOI.
+        Preprint: solid "new" badge, home page only. Published: outlined journal badge linking to the DOI.
         Below it, an outlined arXiv badge. The DOI/arXiv buttons under the entry are removed. {%- endcomment -%}
+      {%- assign arxiv_badge_margin = ' mt-1' -%}
       {%- if entry.abbr == 'new' -%}
-        <abbr class="badge rounded w-100">new</abbr>
+        {%- if page.permalink == '/' -%}<abbr class="badge rounded w-100">new</abbr>{%- else -%}{%- assign arxiv_badge_margin = '' -%}{%- endif -%}
       {%- elsif entry.abbr -%}
         <abbr class="badge rounded w-100" style="background-color: color-mix(in srgb, var(--global-theme-color) 14%, transparent); border: 1px solid color-mix(in srgb, var(--global-theme-color) 40%, transparent);">
           {%- if entry.doi -%}<a href="https://doi.org/{{ entry.doi }}" style="color: var(--global-theme-color) !important;">{{ entry.abbr }}</a>{%- else -%}<span style="color: var(--global-theme-color) !important;">{{ entry.abbr }}</span>{%- endif -%}
         </abbr>
       {%- endif -%}
       {%- if entry.arxiv -%}
-        <abbr class="badge rounded w-100 mt-1" style="background-color: color-mix(in srgb, var(--global-theme-color) 14%, transparent); border: 1px solid color-mix(in srgb, var(--global-theme-color) 40%, transparent);"><a href="https://arxiv.org/abs/{{ entry.arxiv }}" style="color: var(--global-theme-color) !important;">arXiv</a></abbr>
+        <abbr class="badge rounded w-100{{ arxiv_badge_margin }}" style="background-color: color-mix(in srgb, var(--global-theme-color) 14%, transparent); border: 1px solid color-mix(in srgb, var(--global-theme-color) 40%, transparent);"><a href="https://arxiv.org/abs/{{ entry.arxiv }}" style="color: var(--global-theme-color) !important;">arXiv</a></abbr>
       {%- endif -%}
       {% if entry.preview %}
         {%- comment -%}
