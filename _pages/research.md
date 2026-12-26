@@ -2,7 +2,6 @@
 layout: page
 permalink: /research/
 title: research
-description: The main questions I work on
 nav: true
 nav_order: 1
 ---

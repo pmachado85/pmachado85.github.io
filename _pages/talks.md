@@ -2,7 +2,6 @@
 layout: page
 permalink: /talks/
 title: talks & teaching
-description: Selected invited talks, lectures, outreach and mentoring.
 nav: true
 nav_order: 3
 ---
